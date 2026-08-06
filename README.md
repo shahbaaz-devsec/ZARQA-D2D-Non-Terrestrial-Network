@@ -1,7 +1,5 @@
 # ZARQA-D2D-Non-Terrestrial-Network
 
-# ZARQA-D2D-Non-Terrestrial-Network
-
 [![DOI - Software (Latest)](https://img.shields.io/badge/Zenodo%20Software-10.5281%2Fzenodo.21821852-blue)](https://doi.org/10.5281/zenodo.21821852)
 [![DOI - Phase I Paper](https://img.shields.io/badge/Zenodo%20Phase%20I%20Paper-10.5281%2Fzenodo.21818693-00557f)](https://doi.org/10.5281/zenodo.21818693)
 [![DOI - Phase II Paper](https://img.shields.io/badge/Zenodo%20Phase%20II%20Paper-10.5281%2Fzenodo.21821356-00557f)](https://doi.org/10.5281/zenodo.21821356)
