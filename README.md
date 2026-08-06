@@ -14,7 +14,7 @@
 
 ## 📌 Overview
 
-Next-generation **6G Direct-to-Device (D2D) Non-Terrestrial Networks (NTN)** deployed across Low Earth Orbit (LEO) and Medium Earth Orbit (MEO) satellite constellations require deterministic physical-layer stability and cryptographic resilience against high-velocity Doppler shifts (±7.5 km/s) and adversarial electromagnetic interference.
+Next-generation **6G Direct-to-Device (D2D) Non-Terrestrial Networks (NTN)** deployed across Low Earth Orbit (LEO) and Medium Earth Orbit (MEO) satellite constellations require deterministic physical-layer stability and cryptographic resilience against high-velocity Doppler shifts (±7.56 km/s) and adversarial electromagnetic interference.
 
 The **ZARQA-D2D-Non-Terrestrial-Network** implements an integrated, multi-phase verification, kinematics, and spatial orchestration architecture that enforces an immutable operational invariant:  
 **No downlink transmission, power allocation, or orbital synchronization state is executed unless the underlying physical-layer optimization is mathematically certified and post-quantum cryptographically attested at runtime.**
@@ -36,32 +36,70 @@ The **ZARQA-D2D-Non-Terrestrial-Network** implements an integrated, multi-phase 
 
 ---
 
-## 📊 Phase I Verification Evidence & Execution Logs
+### 📊 Phase 1 Verification Evidence & Execution Logs
 
-The following terminal logs capture the live production deployment, deterministic self-test execution, and multiprocess Gunicorn/Uvicorn worker stability of the ZARQA ZFMSC Core:
+The following terminal logs capture the live production deployment, deterministic self-test execution, and multiprocess Gunicorn/Uvicorn worker stability of the ZARQA ZFMSC Core (`v24.7.13`):
 
-### 1. Automated Production Deployment & Systemd Status
-*Execution of `--auto-deploy` provisioning isolated service accounts, virtual environments, and active Gunicorn workers.*
-![Auto-Deploy and Systemd Status](assets/images/6G_1_1.PNG)
+#### 1. Automated Production Deployment & Systemd Status
+*Execution of `--auto-deploy` provisioning isolated service accounts, virtual environments, and active Gunicorn workers.*  
+![Phase 1 Auto-Deploy and Systemd Status](assets/images/6G_1_1.PNG)
 
-### 2. Deterministic Self-Test Validation Suite
-*Execution of `--test-only` verifying all 12 mathematical, cryptographic, and topological subsystems with zero errors.*
-![Deterministic Self-Tests](assets/images/6G_1_2.PNG)
+#### 2. Deterministic Self-Test Validation Suite
+*Execution of `--test-only` verifying all 12 mathematical, cryptographic, and topological subsystems with zero errors.*  
+![Phase 1 Deterministic Self-Tests](assets/images/6G_1_2.PNG)
 
-### 3. Service Daemon Initialization Logs
-*Systemd journal logs confirming successful ML-KEM and X25519 key generation and domain-separated session derivation.*
-![Daemon Initialization](assets/images/6G_1_3.PNG)
+#### 3. Service Daemon Initialization Logs
+*Systemd journal logs confirming successful ML-KEM and X25519 key generation and domain-separated session derivation.*  
+![Phase 1 Daemon Initialization](assets/images/6G_1_3.PNG)
 
-### 4. Background Key Rotation Lifecycle
-*Live SIEM-ready structured JSON logs demonstrating automatic hourly background key rotation cycles (`session #1` to `session #2`).*
-![Key Rotation Lifecycle](assets/images/6G_1_4.PNG)
+#### 4. Background Key Rotation Lifecycle
+*Live SIEM-ready structured JSON logs demonstrating automatic hourly background key rotation cycles (`session #1` to `session #2`).*  
+![Phase 1 Key Rotation Lifecycle](assets/images/6G_1_4.PNG)
+
+---
 
 ### Phase 2: Distributed Edge-to-Space Orchestration & Doppler Tracking (`zarqa_dcoap_core.py`)
-1. **Absolute Concurrency Immortality:** Implements a Zero-Truncation Atomic Persistence manifold that eliminates inter-process communication (IPC) memory decay and guarantees 100% data durability during asynchronous state serializations under high concurrent UE loads.
-2. **Total Interface Sovereignty:** Bypasses traditional userspace diagnostic utilities (`netstat`, `ss`, `lsof`) to establish direct kernel-level socket allocation and port-collision resolution via native Virtual File System (VFS) interrogation (`/proc/net/tcp`).
-3. **Epistemological Cold-Boot Geometry:** Synthetically reconstructs orbital tracking manifolds and Riemannian covariance targets from absolute zero during edge-compute cache flushes, ensuring instantaneous state recovery without synchronization deadlocks.
-4. **Symmetric Fractional-Order Stochastic Tracking:** Deploys a fractional-order Kalman filter that tracks rapidly shifting LEO/MEO Doppler profiles (±7.5 km/s) and phase evolution with sub-millisecond precision.
-5. **Temporal Topological Data Analysis (TDA) RACH Prediction:** Utilizes persistent homology over random-access channel (RACH) request arrivals to predict and mitigate bursty uplink access storms before channel saturation occurs.
+1. **Fractional-Order Continuous-to-Discrete Kalman Tracking:** Tracks rapidly shifting LEO/MEO Doppler kinematics (±7.56 km/s) via an order-5 **Oustaloup continuous filter** ($\alpha = 0.7$) discretized via bilinear Tustin transformation, equipped with null-safe Lyapunov doubling state initialization and positive-definite Riemannian retraction ($P \succ 0$).
+2. **Monotone Extragradient Anti-Jamming Game Theory:** Resolves zero-sum saddle-point anti-jamming equilibria over Hermitian positive semi-definite (PSD) covariance simplexes via Armijo backtracking line search and constant-time water-filling eigen-projection.
+3. **Elevation-Dependent Nakagami-$m$ Ionospheric Scintillation:** Models atmospheric and geomagnetic scintillation across Appleton anomaly crests ($\phi_{\text{eq}} \approx \pm 15^\circ$), calculating exact analytical link outage probabilities via normalized lower incomplete gamma integrals.
+4. **SCMA Reinforcement Learning & Temporal TDA RACH Control:** Mitigates PRACH access storm saturation using an autonomous SCMA Q-Learning agent with Exponential Moving Average (EMA) Bellman updates, paired with log-linear preamble arrival curvature tracking ($\kappa = \frac{d \ln \beta_0}{dt}$).
+5. **Native VFS Socket Sovereignty & Zero-Trust Architecture:** Bypasses userspace diagnostic tools (`netstat`, `ss`, `lsof`) by directly interrogating Linux Virtual File System tables (`/proc/net/tcp` and `/proc/<pid>/fd`), while isolating NIST FIPS 203/204 Post-Quantum Cryptography (`Kyber768` / `Dilithium3`) inside process-bound object pools with `AES_CTR_DRBG` automatic reseeding.
+
+---
+
+### 📊 Phase 2 Verification Evidence & Execution Logs
+
+The following terminal logs capture the live streaming compilation, VFS socket sovereignty, bare-metal verification, and multiprocess ASGI execution of the ZARQA DCOAP Core (`v4.7.6`):
+
+#### 1. Automated System Dependency & Universal `liboqs` Source Compilation
+*Live streaming installation of system dependencies, Redis AOF persistence enablement, and compilation of universal post-quantum `liboqs` libraries.*  
+![Phase 2 Dependencies & liboqs Build](assets/images/ZARQA_6G_2_1.PNG)
+
+#### 2. Native VFS Socket Sovereignty & Service Account Provisioning
+*Direct kernel `/proc/net/tcp` socket cleanup on port 5001, isolated `zarqa-dcoap` user creation, and ephemeral admin credential generation stored securely in `/var/lib/zarqa_dcoap/admin_creds.json` (mode 0600).*  
+![Phase 2 VFS Socket & Admin Credentials](assets/images/ZARQA_6G_2_2.PNG)
+
+#### 3. Virtual Environment & Enterprise Dependency Provisioning (Part I)
+*Installation of FastAPI, Pydantic v2, Uvicorn, Gunicorn, Cryptography, and SlowAPI rate-limiting frameworks inside `/opt/zarqa_dcoap_venv`.*  
+![Phase 2 Venv & Packages Part 1](assets/images/ZARQA_6G_2_3.PNG)
+
+#### 4. Enterprise Dependency Provisioning & Systemd Unit Configuration (Part II)
+*Installation of `liboqs-python`, Redis IPC bindings, Prometheus multiprocess collectors, `python-multipart` OAuth2 support, and writing the sandboxed systemd service unit.*  
+![Phase 2 Packages Part 2 & Systemd Unit](assets/images/ZARQA_6G_2_4.PNG)
+
+#### 5. Bare-Metal DCOAP Deterministic Self-Test Validation Suite
+*Execution of `--test-only` verifying all 18 mathematical, kinematic, and cyber-physical subsystems (including Fractional Kalman Lyapunov, Nakagami-$m$ outage, Extragradient anti-jamming, and TDA prediction) with zero errors.*  
+![Phase 2 Bare-Metal Self-Tests](assets/images/ZARQA_6G_2_5.PNG)
+
+#### 6. Systemd Service Daemon Status & Health Endpoint Verification
+*`systemctl status zarqa-dcoap` confirming active execution under restrictive CGroup memory limits (`327.6 MB` RAM) across 4 asynchronous Uvicorn workers, alongside HTTP 200 OK verification from `curl http://localhost:5001/health`.*  
+![Phase 2 Systemd Status & Health Check](assets/images/ZARQA_6G_2_6.PNG)
+
+#### 7. Asynchronous Multiprocess Worker Initialization Logs
+*`journalctl -u zarqa-dcoap -f` logs capturing hardware telemetry detection, Redis IPC pipeline establishment, and clean startup across all Uvicorn worker PIDs.*  
+![Phase 2 Multiprocess Worker Logs](assets/images/ZARQA_6G_2_7.PNG)
+
+---
 
 ### Phase 3: Advanced Cognitive Standardisation & Spectrum Game Theory (`zarqa_chais_core.py`)
 1. **Distributed Satellite Interference Cancellation (DSIC):** Implements Signal-to-Leakage-plus-Noise Ratio (SLNR) selective precoding combined with Digital-to-Analog Converter (DAC) receiver architectures to dynamically nullify inter-beam and inter-satellite co-channel interference.
@@ -111,10 +149,10 @@ ZARQA-D2D-Non-Terrestrial-Network/
 To execute deterministic mathematical and algorithmic verification across all phases without deploying background systemd services:
 
 ```bash
-# Phase 1: Foundational Mathematics & PQC Verification
+# Phase 1: Foundational Mathematics & PQC Verification (12/12 Tests)
 sudo python3 phase1_foundational_core/zarqa_zfmsc_core.py --test-only
 
-# Phase 2: Distributed Orchestration & Doppler Filter Self-Test
+# Phase 2: Distributed Orchestration & Doppler Filter Self-Test (18/18 Tests)
 sudo python3 phase2_orchestration_core/zarqa_dcoap_core.py --test-only
 
 # Phase 3: Spectrum Game Theory & 3GPP Validation Self-Test
@@ -124,13 +162,13 @@ sudo python3 phase3_standardisation_core/zarqa_chais_core.py --test-only
 
 ### 3. One-Click Production Deployment (Root Required)
 
-Provisions dedicated system accounts, creates isolated virtual environments under `/opt/zarqa_venv`, deploys systemd daemon services, and boots continuous background workers:
+Provisions dedicated system accounts (`zarqa-zfmsc` / `zarqa-dcoap`), creates isolated virtual environments under `/opt/`, deploys systemd daemon services, and boots continuous background workers:
 
 ```bash
-# Deploy Phase 1 Service (/etc/systemd/system/zarqa-zfmsc.service)
+# Deploy Phase 1 Service (/etc/systemd/system/zarqa-zfmsc.service on Port 5000)
 sudo python3 phase1_foundational_core/zarqa_zfmsc_core.py --auto-deploy
 
-# Deploy Phase 2 Service (/etc/systemd/system/zarqa-dcoap.service)
+# Deploy Phase 2 Service (/etc/systemd/system/zarqa-dcoap.service on Port 5001)
 sudo python3 phase2_orchestration_core/zarqa_dcoap_core.py --auto-deploy
 
 # Deploy Phase 3 Service (/etc/systemd/system/zarqa-chais.service)
@@ -144,13 +182,12 @@ sudo python3 phase3_standardisation_core/zarqa_chais_core.py --auto-deploy
 # Verify live Phase 1 daemon health and memory limits
 sudo systemctl status zarqa-zfmsc
 sudo journalctl -u zarqa-zfmsc -f
+curl http://localhost:5000/health
 
-# Verify Phase 2 orchestration service and worker concurrency
+# Verify live Phase 2 orchestration service and worker concurrency
 sudo systemctl status zarqa-dcoap
 sudo journalctl -u zarqa-dcoap -f
-
-# Verify live HTTP API health endpoints
-curl http://localhost:5000/health
+curl http://localhost:5001/health
 
 ```
 
@@ -160,7 +197,7 @@ curl http://localhost:5000/health
 
 | Standard | Domain | Implementation Status |
 | --- | --- | --- |
-| **3GPP TR 38.821 / Rel-18 & 19** | NR Solutions for Non-Terrestrial Networks (NTN) | **100% Compliant:** Supports Direct-to-Device (D2D) link budgets, continuous-time orbital tracking models, RedCap bridging, predictive RACH storm mitigation, and extreme Doppler compensation (±7.5 km/s) across LEO/MEO constellation topologies. |
+| **3GPP TR 38.821 / Rel-18 & 19** | NR Solutions for Non-Terrestrial Networks (NTN) | **100% Compliant:** Supports Direct-to-Device (D2D) link budgets, continuous-time orbital tracking models, RedCap bridging, predictive RACH storm mitigation, and extreme Doppler compensation (±7.56 km/s) across LEO/MEO constellation topologies. |
 | **NIST FIPS 203 / SP 800-56C** | Post-Quantum Cryptography & Key Derivation | **100% Compliant:** Enforces NIST-standardized lattice-based encapsulation (`ML-KEM-768` / Kyber768) hybridized with Curve25519 (`X25519`) and domain-separated HKDF-SHA256 key derivation for zero-trust session establishment. |
 | **IEC 62443 / IEC 63439** | Industrial Security & High-Availability Telemetry | **100% Compliant:** Enabled via deterministic state-machine transitions, automated blue-green rollback timeouts, POSIX shared-memory isolation, unprivileged Linux systemd sandboxing (`ProtectSystem=full`, `PrivateTmp=yes`), and tamper-evident HMAC audit ledgers. |
 
