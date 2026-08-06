@@ -1,6 +1,8 @@
 # ZARQA-D2D-Non-Terrestrial-Network
 
-[![DOI - Software](https://img.shields.io/badge/Zenodo%20Software-10.5281%2Fzenodo.21818644-blue)](https://doi.org/10.5281/zenodo.21818644)
+# ZARQA-D2D-Non-Terrestrial-Network
+
+[![DOI - Software (Latest)](https://img.shields.io/badge/Zenodo%20Software-10.5281%2Fzenodo.21821852-blue)](https://doi.org/10.5281/zenodo.21821852)
 [![DOI - Phase I Paper](https://img.shields.io/badge/Zenodo%20Phase%20I%20Paper-10.5281%2Fzenodo.21818693-00557f)](https://doi.org/10.5281/zenodo.21818693)
 [![DOI - Phase II Paper](https://img.shields.io/badge/Zenodo%20Phase%20II%20Paper-10.5281%2Fzenodo.21821356-00557f)](https://doi.org/10.5281/zenodo.21821356)
 [![DOI - Phase III Paper](https://img.shields.io/badge/Zenodo%20Phase%20III%20Paper-10.5281%2Fzenodo.21791840-00557f)](https://doi.org/10.5281/zenodo.21791840)
@@ -208,13 +210,14 @@ curl http://localhost:5001/health
 If you use this codebase or mathematical architecture in your research, please cite our official Zenodo whitepaper family and software repository:
 
 ```bibtex
-@software{ahmed_zarqa_software_2026,
+
+@software{ahmed_zarqa_software_phase2_2026,
   author       = {Ahmed, Mohammad Shahbaaz},
-  title        = {ZARQA-D2D-Non-Terrestrial-Network: Complete Software-Defined 6G D2D NTN Core (v1.0.0-phase1)},
+  title        = {ZARQA-D2D-Non-Terrestrial-Network: Complete Software-Defined 6G D2D NTN Core (v1.0.0-phase2)},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.21818644},
-  url          = {[https://doi.org/10.5281/zenodo.21818644](https://doi.org/10.5281/zenodo.21818644)}
+  doi          = {10.5281/zenodo.21821852},
+  url          = {https://doi.org/10.5281/zenodo.21821852}
 }
 
 @techreport{ahmed_zarqa_phase1_2026,
@@ -223,7 +226,7 @@ If you use this codebase or mathematical architecture in your research, please c
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21818693},
-  url          = {[https://doi.org/10.5281/zenodo.21818693](https://doi.org/10.5281/zenodo.21818693)}
+  url          = {https://doi.org/10.5281/zenodo.21818693}
 }
 
 @techreport{ahmed_zarqa_phase2_2026,
@@ -232,7 +235,7 @@ If you use this codebase or mathematical architecture in your research, please c
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21821356},
-  url          = {[https://doi.org/10.5281/zenodo.21821356](https://doi.org/10.5281/zenodo.21821356)}
+  url          = {https://doi.org/10.5281/zenodo.21821356}
 }
 
 @techreport{ahmed_zarqa_phase3_2026,
@@ -241,7 +244,7 @@ If you use this codebase or mathematical architecture in your research, please c
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21791840},
-  url          = {[https://doi.org/10.5281/zenodo.21791840](https://doi.org/10.5281/zenodo.21791840)}
+  url          = {https://doi.org/10.5281/zenodo.21791840}
 }
 
 ```
