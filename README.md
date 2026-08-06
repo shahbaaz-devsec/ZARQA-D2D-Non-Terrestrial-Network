@@ -34,6 +34,28 @@ The **ZARQA-D2D-Non-Terrestrial-Network** implements an integrated, multi-phase 
    $$\max_{Q_T \succeq 0} \min_{Q_J \succeq 0} \mathcal{J}(Q_T, Q_J) = \log_2 \det \left( I + H_T Q_T H_T^H \left( \sigma^2 I + H_J Q_J H_J^H \right)^{-1} \right)$$
 7. **Zero-Trust Linux Sandboxing & Zero-Copy IPC:** Deploys a Gunicorn ASGI master managing **4 asynchronous Uvicorn workers** with POSIX shared-memory array passing (`/dev/shm`), restrictive cgroup memory ceilings (`MemoryHigh=15%`, `MemoryMax=20%`), and blocking OS entropy hardening (`/dev/random` / `GRND_RANDOM`) that re-seeds PRNG states automatically across process forks.
 
+---
+
+## 📊 Phase I Verification Evidence & Execution Logs
+
+The following terminal logs capture the live production deployment, deterministic self-test execution, and multiprocess Gunicorn/Uvicorn worker stability of the ZARQA ZFMSC Core:
+
+### 1. Automated Production Deployment & Systemd Status
+*Execution of `--auto-deploy` provisioning isolated service accounts, virtual environments, and active Gunicorn workers.*
+![Auto-Deploy and Systemd Status](assets/images/6G_1_1.PNG)
+
+### 2. Deterministic Self-Test Validation Suite
+*Execution of `--test-only` verifying all 12 mathematical, cryptographic, and topological subsystems with zero errors.*
+![Deterministic Self-Tests](assets/images/6G_1_2.PNG)
+
+### 3. Service Daemon Initialization Logs
+*Systemd journal logs confirming successful ML-KEM and X25519 key generation and domain-separated session derivation.*
+![Daemon Initialization](assets/images/6G_1_3.PNG)
+
+### 4. Background Key Rotation Lifecycle
+*Live SIEM-ready structured JSON logs demonstrating automatic hourly background key rotation cycles (`session #1` to `session #2`).*
+![Key Rotation Lifecycle](assets/images/6G_1_4.PNG)
+
 ### Phase 2: Distributed Edge-to-Space Orchestration & Doppler Tracking (`zarqa_dcoap_core.py`)
 1. **Absolute Concurrency Immortality:** Implements a Zero-Truncation Atomic Persistence manifold that eliminates inter-process communication (IPC) memory decay and guarantees 100% data durability during asynchronous state serializations under high concurrent UE loads.
 2. **Total Interface Sovereignty:** Bypasses traditional userspace diagnostic utilities (`netstat`, `ss`, `lsof`) to establish direct kernel-level socket allocation and port-collision resolution via native Virtual File System (VFS) interrogation (`/proc/net/tcp`).
