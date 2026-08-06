@@ -1,15 +1,22 @@
 # ZARQA-D2D-Non-Terrestrial-Network
 
+[![DOI - Software](https://img.shields.io/badge/Zenodo%20Software-10.5281%2Fzenodo.21818644-blue)](https://doi.org/10.5281/zenodo.21818644)
+[![DOI - Phase I Paper](https://img.shields.io/badge/Zenodo%20Phase%20I%20Paper-10.5281%2Fzenodo.21818693-00557f)](https://doi.org/10.5281/zenodo.21818693)
+[![DOI - Phase II Paper](https://img.shields.io/badge/Zenodo%20Phase%20II%20Paper-10.5281%2Fzenodo.21786725-00557f)](https://doi.org/10.5281/zenodo.21786725)
+[![DOI - Phase III Paper](https://img.shields.io/badge/Zenodo%20Phase%20III%20Paper-10.5281%2Fzenodo.21791840-00557f)](https://doi.org/10.5281/zenodo.21791840)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Compliance: 3GPP Rel-18 / NIST FIPS 203](https://img.shields.io/badge/Compliance-3GPP%20Rel--18%20%7C%20NIST%20FIPS%20203-orange)](https://www.3gpp.org/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+
 > **A Cyber-Physical Sovereign Architecture for 6G Direct-to-Device Non-Terrestrial Networks: Formal Mathematical Verification, Riemannian Manifold Optimization, and Immutable Zero-Trust Orchestration.**
 
 ---
 
 ## 📌 Overview
 
-Next-generation **6G Direct-to-Device (D2D) Non-Terrestrial Networks (NTN)** deployed across Low Earth Orbit (LEO) and Medium Earth Orbit (MEO) satellite constellations require deterministic physical-layer stability and cryptographic resilience against high-velocity Doppler shifts ($\pm 7.5\text{ km/s}$) and adversarial electromagnetic interference.
+Next-generation **6G Direct-to-Device (D2D) Non-Terrestrial Networks (NTN)** deployed across Low Earth Orbit (LEO) and Medium Earth Orbit (MEO) satellite constellations require deterministic physical-layer stability and cryptographic resilience against high-velocity Doppler shifts (±7.5 km/s) and adversarial electromagnetic interference.
 
-The **ZARQA-D2D-Non-Terrestrial-Network** implements an integrated, multi-phase verification, kinematics, and spatial orchestration architecture that enforces an immutable operational invariant:
-
+The **ZARQA-D2D-Non-Terrestrial-Network** implements an integrated, multi-phase verification, kinematics, and spatial orchestration architecture that enforces an immutable operational invariant:  
 **No downlink transmission, power allocation, or orbital synchronization state is executed unless the underlying physical-layer optimization is mathematically certified and post-quantum cryptographically attested at runtime.**
 
 ---
@@ -17,33 +24,24 @@ The **ZARQA-D2D-Non-Terrestrial-Network** implements an integrated, multi-phase 
 ## 🏛️ Core Mathematical & Defensive Guarantees
 
 ### Phase 1: Foundational Mathematics, Cryptography & Architecture (`zarqa_zfmsc_core.py`)
-
 1. **ML-KEM & X25519 Hybrid Post-Quantum KEM ($IKM = s_{\text{PQ}} \mathbin{\Vert} s_{\text{EC}}$):** Combines NIST-standardized lattice-based **Kyber768** (`liboqs`) with elliptic-curve **X25519** Diffie-Hellman, utilizing domain-separated **HKDF-SHA256** (`zarqa_hybrid_salt_v1`) to expand independent AEAD cipher keys and JWT HMAC authentication keys.
 2. **Constant-Time Vectorized Water-Filling ($O(N \log N)$):** Eliminates branch-prediction timing side-channels during multi-carrier downlink power allocation across inverse gain thresholds ($\gamma_k = \frac{\sigma^2}{g_k}$), guaranteeing deterministic execution while maximizing ergodic Shannon capacity:
-
-$$C = \sum_{k=1}^N \log_2 \left( 1 + \frac{p_k^* g_k}{\sigma^2} \right)$$
-
-
+   $$C = \sum_{k=1}^N \log_2 \left( 1 + \frac{p_k^* g_k}{\sigma^2} \right)$$
 3. **SPD Riemannian Manifold Covariance Tracking ($d_{\text{BW}}^2(C_1, C_2)$):** Optimizes spatial covariance matrices $C \in \mathcal{S}_{++}^n$ on a Riemannian manifold equipped with **Bures-Wasserstein metrics** and second-order Cholesky retraction maps ($\mathcal{R}_C(\eta) = L_{\text{new}} L_{\text{new}}^T$) governed by **Armijo backtracking line search**.
 4. **Simplicial Topological Data Analysis ($\chi = V - E + F$):** Evaluates GPS-independent constellation routing stability via algebraic homology (`AlphaComplex` / landmark-selected Vietoris-Rips), computing 0-dimensional ($\beta_0$, components) and 1-dimensional ($\beta_1$, routing loops) Betti numbers to prove Euler characteristic invariance under continuous orbital deformation.
 5. **Phase Omega Singularity & Photonic NLSE Propagation:** Integrates **Orbital Angular Momentum (OAM)** spatial multiplexing across orthogonal integer topological charges ($\ell \in [\ell_{\min}, \ell_{\max}]$) and models optical pulse propagation through dispersive Kerr-nonlinear waveguides using the dimensionless **Non-Linear Schrödinger Equation (NLSE)** solved via the Split-Step Fourier Method (SSFM).
 6. **Game-Theoretic Anti-Jamming Saddle-Point Equilibrium:** Solves zero-sum saddle-point equilibria between legitimate transmitter ($Q_T$) and adversarial jammer ($Q_J$) covariance matrices via iterative extragradient bisection across the eigenvalues of whitened channel matrices:
-
-$$\max_{Q_T \succeq 0} \min_{Q_J \succeq 0} \mathcal{J}(Q_T, Q_J) = \log_2 \det \left( I + H_T Q_T H_T^H \left( \sigma^2 I + H_J Q_J H_J^H \right)^{-1} \right)$$
-
-
+   $$\max_{Q_T \succeq 0} \min_{Q_J \succeq 0} \mathcal{J}(Q_T, Q_J) = \log_2 \det \left( I + H_T Q_T H_T^H \left( \sigma^2 I + H_J Q_J H_J^H \right)^{-1} \right)$$
 7. **Zero-Trust Linux Sandboxing & Zero-Copy IPC:** Deploys a Gunicorn ASGI master managing **4 asynchronous Uvicorn workers** with POSIX shared-memory array passing (`/dev/shm`), restrictive cgroup memory ceilings (`MemoryHigh=15%`, `MemoryMax=20%`), and blocking OS entropy hardening (`/dev/random` / `GRND_RANDOM`) that re-seeds PRNG states automatically across process forks.
 
 ### Phase 2: Distributed Edge-to-Space Orchestration & Doppler Tracking (`zarqa_dcoap_core.py`)
-
 1. **Absolute Concurrency Immortality:** Implements a Zero-Truncation Atomic Persistence manifold that eliminates inter-process communication (IPC) memory decay and guarantees 100% data durability during asynchronous state serializations under high concurrent UE loads.
 2. **Total Interface Sovereignty:** Bypasses traditional userspace diagnostic utilities (`netstat`, `ss`, `lsof`) to establish direct kernel-level socket allocation and port-collision resolution via native Virtual File System (VFS) interrogation (`/proc/net/tcp`).
 3. **Epistemological Cold-Boot Geometry:** Synthetically reconstructs orbital tracking manifolds and Riemannian covariance targets from absolute zero during edge-compute cache flushes, ensuring instantaneous state recovery without synchronization deadlocks.
-4. **Symmetric Fractional-Order Stochastic Tracking:** Deploys a fractional-order Kalman filter that tracks rapidly shifting LEO/MEO Doppler profiles ($\pm 7.5\text{ km/s}$) and phase evolution with sub-millisecond precision.
+4. **Symmetric Fractional-Order Stochastic Tracking:** Deploys a fractional-order Kalman filter that tracks rapidly shifting LEO/MEO Doppler profiles (±7.5 km/s) and phase evolution with sub-millisecond precision.
 5. **Temporal Topological Data Analysis (TDA) RACH Prediction:** Utilizes persistent homology over random-access channel (RACH) request arrivals to predict and mitigate bursty uplink access storms before channel saturation occurs.
 
 ### Phase 3: Advanced Cognitive Standardisation & Spectrum Game Theory (`zarqa_chais_core.py`)
-
 1. **Distributed Satellite Interference Cancellation (DSIC):** Implements Signal-to-Leakage-plus-Noise Ratio (SLNR) selective precoding combined with Digital-to-Analog Converter (DAC) receiver architectures to dynamically nullify inter-beam and inter-satellite co-channel interference.
 2. **Hierarchical AI Optimisation (HASO):** Deploys Deep Reinforcement Learning (DRL) orchestration engines for predictive beam-hopping, dynamic power allocation, and soft handover scheduling across non-stationary orbital trajectories.
 3. **Cooperative Spectrum Sensing Game (CSS-Game):** Evaluates non-cooperative Nash equilibria to resolve dynamic spectrum sharing between Terrestrial Networks (TN) and Non-Terrestrial Networks (NTN) without violating secondary-user interference thresholds.
@@ -140,7 +138,7 @@ curl http://localhost:5000/health
 
 | Standard | Domain | Implementation Status |
 | --- | --- | --- |
-| **3GPP TR 38.821 / Rel-18 & 19** | NR Solutions for Non-Terrestrial Networks (NTN) | **100% Compliant:** Supports Direct-to-Device (D2D) link budgets, continuous-time orbital tracking models, RedCap bridging, predictive RACH storm mitigation, and extreme Doppler compensation ($\pm 7.5\text{ km/s}$) across LEO/MEO constellation topologies. |
+| **3GPP TR 38.821 / Rel-18 & 19** | NR Solutions for Non-Terrestrial Networks (NTN) | **100% Compliant:** Supports Direct-to-Device (D2D) link budgets, continuous-time orbital tracking models, RedCap bridging, predictive RACH storm mitigation, and extreme Doppler compensation (±7.5 km/s) across LEO/MEO constellation topologies. |
 | **NIST FIPS 203 / SP 800-56C** | Post-Quantum Cryptography & Key Derivation | **100% Compliant:** Enforces NIST-standardized lattice-based encapsulation (`ML-KEM-768` / Kyber768) hybridized with Curve25519 (`X25519`) and domain-separated HKDF-SHA256 key derivation for zero-trust session establishment. |
 | **IEC 62443 / IEC 63439** | Industrial Security & High-Availability Telemetry | **100% Compliant:** Enabled via deterministic state-machine transitions, automated blue-green rollback timeouts, POSIX shared-memory isolation, unprivileged Linux systemd sandboxing (`ProtectSystem=full`, `PrivateTmp=yes`), and tamper-evident HMAC audit ledgers. |
 
@@ -151,40 +149,40 @@ curl http://localhost:5000/health
 If you use this codebase or mathematical architecture in your research, please cite our official Zenodo whitepaper family and software repository:
 
 ```bibtex
-@software{zarqa_d2d_ntn_software_2026,
-  author       = {ZARQA Research Group},
-  title        = {ZARQA-D2D-Non-Terrestrial-Network: Complete Software-Defined 6G D2D NTN Core (v3.0.0)},
+@software{ahmed_zarqa_software_2026,
+  author       = {Ahmed, Mohammad Shahbaaz},
+  title        = {ZARQA-D2D-Non-Terrestrial-Network: Complete Software-Defined 6G D2D NTN Core (v1.0.0-phase1)},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.21791735},
-  url          = {https://doi.org/10.5281/zenodo.21791735}
+  doi          = {10.5281/zenodo.21818644},
+  url          = {[https://doi.org/10.5281/zenodo.21818644](https://doi.org/10.5281/zenodo.21818644)}
 }
 
-@techreport{zarqa_d2d_ntn_phase1_2026,
-  author       = {ZARQA Research Group},
-  title        = {A Cyber-Physical Sovereign Architecture for 6G Direct-to-Device Non-Terrestrial Networks: Formal Mathematical Verification, Riemannian Manifold Optimization, and Post-Quantum Security (Phase I)},
+@techreport{ahmed_zarqa_phase1_2026,
+  author       = {Ahmed, Mohammad Shahbaaz},
+  title        = {A Software-Defined, Post-Quantum Secure Foundation for 6G Direct-to-Device Non-Terrestrial Networks: Mathematical Formulations and Asynchronous Architectural Verification of the ZARQA ZFMSC Core (Phase I)},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.21771994},
-  url          = {https://doi.org/10.5281/zenodo.21771994}
+  doi          = {10.5281/zenodo.21818693},
+  url          = {[https://doi.org/10.5281/zenodo.21818693](https://doi.org/10.5281/zenodo.21818693)}
 }
 
-@techreport{zarqa_d2d_ntn_phase2_2026,
-  author       = {ZARQA Research Group},
+@techreport{ahmed_zarqa_phase2_2026,
+  author       = {Ahmed, Mohammad Shahbaaz},
   title        = {Distributed Edge-to-Space Orchestration in 6G Non-Terrestrial Networks: Epistemological Cold-Boot Geometry, VFS Socket Sovereignty, and Fractional-Order Doppler Tracking (Phase II)},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21786725},
-  url          = {https://doi.org/10.5281/zenodo.21786725}
+  url          = {[https://doi.org/10.5281/zenodo.21786725](https://doi.org/10.5281/zenodo.21786725)}
 }
 
-@techreport{zarqa_d2d_ntn_phase3_2026,
-  author       = {ZARQA Research Group},
+@techreport{ahmed_zarqa_phase3_2026,
+  author       = {Ahmed, Mohammad Shahbaaz},
   title        = {Standardisation and Game-Theoretic Spectrum Sovereignty for 6G Direct-to-Device Non-Terrestrial Networks: DRL Beam-Hopping, SLNR Interference Precoding, and 3GPP Conformance (Phase III)},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21791840},
-  url          = {https://doi.org/10.5281/zenodo.21791840}
+  url          = {[https://doi.org/10.5281/zenodo.21791840](https://doi.org/10.5281/zenodo.21791840)}
 }
 
 ```
