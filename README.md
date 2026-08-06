@@ -2,7 +2,7 @@
 
 [![DOI - Software](https://img.shields.io/badge/Zenodo%20Software-10.5281%2Fzenodo.21818644-blue)](https://doi.org/10.5281/zenodo.21818644)
 [![DOI - Phase I Paper](https://img.shields.io/badge/Zenodo%20Phase%20I%20Paper-10.5281%2Fzenodo.21818693-00557f)](https://doi.org/10.5281/zenodo.21818693)
-[![DOI - Phase II Paper](https://img.shields.io/badge/Zenodo%20Phase%20II%20Paper-10.5281%2Fzenodo.21786725-00557f)](https://doi.org/10.5281/zenodo.21786725)
+[![DOI - Phase II Paper](https://img.shields.io/badge/Zenodo%20Phase%20II%20Paper-10.5281%2Fzenodo.21821356-00557f)](https://doi.org/10.5281/zenodo.21821356)
 [![DOI - Phase III Paper](https://img.shields.io/badge/Zenodo%20Phase%20III%20Paper-10.5281%2Fzenodo.21791840-00557f)](https://doi.org/10.5281/zenodo.21791840)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Compliance: 3GPP Rel-18 / NIST FIPS 203](https://img.shields.io/badge/Compliance-3GPP%20Rel--18%20%7C%20NIST%20FIPS%20203-orange)](https://www.3gpp.org/)
@@ -194,8 +194,8 @@ If you use this codebase or mathematical architecture in your research, please c
   title        = {Distributed Edge-to-Space Orchestration in 6G Non-Terrestrial Networks: Epistemological Cold-Boot Geometry, VFS Socket Sovereignty, and Fractional-Order Doppler Tracking (Phase II)},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.21786725},
-  url          = {[https://doi.org/10.5281/zenodo.21786725](https://doi.org/10.5281/zenodo.21786725)}
+  doi          = {10.5281/zenodo.21821356},
+  url          = {[https://doi.org/10.5281/zenodo.21821356](https://doi.org/10.5281/zenodo.21821356)}
 }
 
 @techreport{ahmed_zarqa_phase3_2026,
