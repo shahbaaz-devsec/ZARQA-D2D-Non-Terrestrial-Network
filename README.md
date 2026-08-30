@@ -101,7 +101,7 @@ The following terminal logs capture the live streaming compilation, VFS socket s
 
 ---
 
-### Phase 3: Advanced Cognitive Standardisation & Spectrum Game Theory (`zarqa_chais_core.py`)
+### Phase 3: Advanced Cognitive Standardisation & Spectrum Game Theory (`zarqa_chais_core.py`) (In Progress...)
 1. **Distributed Satellite Interference Cancellation (DSIC):** Implements Signal-to-Leakage-plus-Noise Ratio (SLNR) selective precoding combined with Digital-to-Analog Converter (DAC) receiver architectures to dynamically nullify inter-beam and inter-satellite co-channel interference.
 2. **Hierarchical AI Optimisation (HASO):** Deploys Deep Reinforcement Learning (DRL) orchestration engines for predictive beam-hopping, dynamic power allocation, and soft handover scheduling across non-stationary orbital trajectories.
 3. **Cooperative Spectrum Sensing Game (CSS-Game):** Evaluates non-cooperative Nash equilibria to resolve dynamic spectrum sharing between Terrestrial Networks (TN) and Non-Terrestrial Networks (NTN) without violating secondary-user interference thresholds.
